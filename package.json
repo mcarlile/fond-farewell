@@ -1,0 +1,15 @@
+{
+  "name": "fond-farewell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find a loved one in Google Drive videos and Google Photos, and play 30-second tribute previews in several styles.",
+  "scripts": {
+    "start": "node server.js",
+    "test:e2e": "node test/e2e.cjs"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "puppeteer-core": "*"
+  },
+  "notes": "public/vendor/face-api.esm.js and public/models come from @vladmandic/face-api 1.7.15 (MIT)."
+}

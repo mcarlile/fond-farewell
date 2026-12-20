@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fond Farewell · Tribute video previews</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22 fill=%22%237b5687%22%3E✦%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span class="brand-name">Fond Farewell</span>
+  </div>
+  <nav class="steps" aria-label="Steps">
+    <button class="step-link" data-step="1">1 · About them</button>
+    <button class="step-link" data-step="2">2 · Add memories</button>
+    <button class="step-link" data-step="3">3 · Find their face</button>
+    <button class="step-link" data-step="4">4 · Review moments</button>
+    <button class="step-link" data-step="5">5 · Previews</button>
+  </nav>
+</header>
+
+<main>
+  <!-- STEP 1 -->
+  <section class="step" id="step-1">
+    <div class="hero">
+      <p class="eyebrow">A tribute, gathered with care</p>
+      <h1>Turn a lifetime of photos and home videos into a short tribute</h1>
+      <p class="lede">Bring in videos from Google Drive and pictures from Google Photos. We’ll find the moments your loved one appears, let you confirm each one, and play 30-second previews in a few different styles.</p>
+    </div>
+    <div class="card form-card">
+      <label>Their name
+        <input id="f-name" type="text" placeholder="e.g. Barbara Pettit Holman" autocomplete="off">
+      </label>
+      <div class="row2">
+        <label>Born <input id="f-born" type="text" placeholder="1936" autocomplete="off"></label>
+        <label>Passed <input id="f-died" type="text" placeholder="2026" autocomplete="off"></label>
+      </div>
+      <label>Opening line
+        <input id="f-tagline" type="text" value="In loving memory" autocomplete="off">
+      </label>
+      <p class="hint">Everything runs in your browser. Photos and videos are never uploaded to us; they stream straight from Google or your computer.</p>
+      <div class="actions"><button class="btn primary" data-goto="2">Continue</button></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step-2" hidden>
+    <h2>Add memories</h2>
+    <p class="lede">Bring in as much as you like. Only the moments where they appear will be used.</p>
+    <div class="sources">
+      <div class="card source">
+        <div class="source-icon drive" aria-hidden="true"></div>
+        <h3>Google Drive</h3>
+        <p>Pick home videos and scanned photos. Open a folder and press <kbd>Ctrl/⌘ A</kbd> to choose everything in it.</p>
+        <button class="btn" id="btn-drive">Choose from Drive</button>
+      </div>
+      <div class="card source">
+        <div class="source-icon photos" aria-hidden="true"></div>
+        <h3>Google Photos</h3>
+        <p>Opens Google Photos in a new window. Search their name if you’ve labelled their face, select, then press Done.</p>
+        <button class="btn" id="btn-photos">Choose from Google Photos</button>
+      </div>
+      <div class="card source">
+        <div class="source-icon local" aria-hidden="true"></div>
+        <h3>This computer</h3>
+        <p>Drop files or a whole folder here, or browse.</p>
+        <div class="local-btns">
+          <label class="btn">Files<input id="in-files" type="file" multiple accept="image/*,video/*" hidden></label>
+          <label class="btn">Folder<input id="in-folder" type="file" webkitdirectory multiple hidden></label>
+        </div>
+      </div>
+    </div>
+    <p class="google-status" id="google-status"></p>
+    <div class="dropzone" id="dropzone">Drop photos and videos anywhere on this page</div>
+    <div class="library-head">
+      <h3 id="lib-count">No memories added yet</h3>
+      <button class="btn ghost small" id="btn-clear">Clear all</button>
+    </div>
+    <div class="grid library" id="library"></div>
+    <div class="actions"><button class="btn" data-goto="1">Back</button><button class="btn primary" data-goto="3" id="to-3" disabled>Continue</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step-3" hidden>
+    <h2>Whose face should we look for?</h2>
+    <p class="lede">Tap two or three clear photos of them, from different years if you can. Then tap their face in each one.</p>
+    <div class="model-status" id="model-status">Loading face recognition…</div>
+    <div class="grid pick-grid" id="ref-pick"></div>
+    <h3 class="sub">Their face <span class="muted" id="ref-count"></span></h3>
+    <div class="faces" id="ref-faces"><p class="muted">Faces found in the photos you tap appear here.</p></div>
+    <div class="actions"><button class="btn" data-goto="2">Back</button><button class="btn primary" id="btn-scan" disabled>Find them in everything</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step-4" hidden>
+    <h2>Review the moments we found</h2>
+    <div class="scan-progress" id="scan-progress" hidden>
+      <div class="bar"><div class="fill" id="scan-fill"></div></div>
+      <p id="scan-text">Scanning…</p>
+      <button class="btn ghost small" id="btn-stop-scan">Stop and use what’s found</button>
+    </div>
+    <div class="review-controls card">
+      <label class="slider">How strict a match
+        <input type="range" id="thr" min="0.36" max="0.62" step="0.01" value="0.5">
+        <span id="thr-label"></span>
+      </label>
+      <p class="hint">Looser finds more moments but may include look-alikes. Untick anything that isn’t them.</p>
+    </div>
+    <h3 class="sub">Video moments <span class="muted" id="clip-count"></span></h3>
+    <div class="grid review" id="review-clips"></div>
+    <h3 class="sub">Photos <span class="muted" id="photo-count"></span></h3>
+    <div class="grid review" id="review-photos"></div>
+    <div class="actions"><button class="btn" data-goto="3">Back</button><button class="btn primary" id="btn-previews" disabled>Make previews</button></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="step-5" hidden>
+    <div class="preview-head">
+      <div>
+        <h2>30-second previews</h2>
+        <p class="lede">The same moments, told five ways. Click one to watch it large, or save it as a video.</p>
+      </div>
+      <div class="preview-tools">
+        <button class="btn" id="btn-play-all">Play all</button>
+        <button class="btn" id="btn-reshuffle">Pick different moments</button>
+        <label class="btn">Add music<input id="in-music" type="file" accept="audio/*" hidden></label>
+        <label class="check"><input type="checkbox" id="opt-title" checked> Title card</label>
+      </div>
+    </div>
+    <p class="muted" id="music-name"></p>
+    <div class="previews" id="previews"></div>
+    <div class="actions"><button class="btn" data-goto="4">Back</button></div>
+  </section>
+</main>
+
+<dialog id="theater">
+  <div class="theater-inner">
+    <div class="theater-top">
+      <div><h3 id="theater-title"></h3><p class="muted" id="theater-desc"></p></div>
+      <button class="btn ghost" id="theater-close" aria-label="Close">Close</button>
+    </div>
+    <div class="theater-stage" id="theater-stage"></div>
+    <div class="theater-controls">
+      <button class="btn" id="theater-play">Pause</button>
+      <input type="range" id="theater-seek" min="0" max="30" step="0.05" value="0">
+      <span id="theater-time">0:00</span>
+      <button class="btn primary" id="theater-export">Save as video</button>
+    </div>
+    <p class="muted small" id="export-status"></p>
+  </div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
